@@ -25,3 +25,7 @@ shellcheck = "latest"
 zoxide = "latest"
 yt-dlp = "latest"
 infisical = "latest"
+"npm:@playwright/cli" = "latest"
+
+[settings]
+trusted_config_paths = ["~/Code"]
