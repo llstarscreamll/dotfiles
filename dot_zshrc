@@ -58,12 +58,16 @@ if command -v fzf >/dev/null 2>&1; then
   source <(fzf --zsh)
 fi
 
-# Aliases
-[[ -r ~/.config/zsh/aliases.zsh ]] && source ~/.config/zsh/aliases.zsh
+# Aliases and the zoxide cd only for a human at the prompt. Agent shells
+# (Claude Code sets CLAUDECODE, and snapshots an interactive shell) keep
+# plain ls and cd, so scripted commands behave as documented.
+if [[ -o interactive && -z $CLAUDECODE ]]; then
+  [[ -r ~/.config/zsh/aliases.zsh ]] && source ~/.config/zsh/aliases.zsh
 
-# zoxide: cd also jumps by partial name; cdi picks interactively
-if command -v zoxide >/dev/null 2>&1; then
-  eval "$(zoxide init zsh --cmd cd)"
+  # zoxide: cd also jumps by partial name; cdi picks interactively
+  if command -v zoxide >/dev/null 2>&1; then
+    eval "$(zoxide init zsh --cmd cd)"
+  fi
 fi
 
 # Fish-like suggestions from history (accept with Right arrow)
