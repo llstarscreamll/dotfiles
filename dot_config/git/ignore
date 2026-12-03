@@ -19,3 +19,6 @@ Temporary Items
 # Claude Code local state
 **/.claude/.cc-writes/
 **/.claude/settings.local.json
+
+# playwright-cli session output (snapshots, screenshots)
+.playwright-cli/
