@@ -15,3 +15,9 @@ truncate_to_repo = true
 
 [cmd_duration]
 min_time = 2000
+
+[aws]
+disabled = true
+
+[gcloud]
+disabled = true
