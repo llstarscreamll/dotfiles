@@ -12,4 +12,18 @@ while read -r source skill; do
 done <<'SKILLFILE'
 {{ include "Skillfile" -}}
 SKILLFILE
+{{- else if eq .chezmoi.os "linux" -}}
+#!/bin/bash
+set -euo pipefail
+
+# Omarchy: only Claude Code. Skillfile is embedded so this re-runs when skills change.
+while read -r source skill; do
+  [[ -z "$source" || "$source" == \#* ]] && continue
+  npx -y skills@latest add "$source" -g -a claude-code -s "$skill" -y </dev/null
+done <<'SKILLFILE'
+{{ include "Skillfile" -}}
+SKILLFILE
+
+# Link ~/.claude/CLAUDE.md to ~/.agents/AGENTS.md (→ ~/.config/agents/AGENTS.md)
+omarchy-agent-instructions claude
 {{- end -}}

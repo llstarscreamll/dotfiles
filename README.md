@@ -1,6 +1,6 @@
-# Dotfiles (macOS)
+# Dotfiles (macOS + Omarchy)
 
-Minimal [chezmoi](https://www.chezmoi.io/) setup for a new Mac: Homebrew packages, Ghostty (Catppuccin light/dark), mise, and a few OS defaults.
+Minimal [chezmoi](https://www.chezmoi.io/) setup for a new Mac: Homebrew packages, Ghostty (Catppuccin light/dark), mise, and a few OS defaults. On [Omarchy](https://omarchy.org/) (Arch Linux) it only brings the Claude Code setup, a few apps and Omarchy overrides (see [Omarchy (Linux)](#omarchy-linux)).
 
 ## Bootstrap (fresh Mac)
 
@@ -51,6 +51,31 @@ Managed configs live as chezmoi source files (`dot_zshrc`, `dot_config/...`). Ad
 ```bash
 chezmoi add ~/.config/herdr/config.toml
 ```
+
+## Omarchy (Linux)
+
+Omarchy already configures shell, terminal, editor, git and dev tools, so on Linux [`.chezmoiignore`](.chezmoiignore) skips everything except:
+
+| What | Source | Notes |
+|------|--------|-------|
+| Claude Code | [`run_onchange_before_10-omarchy-packages.sh`](.chezmoiscripts/run_onchange_before_10-omarchy-packages.sh.tmpl) | `omarchy-install-ai-cli claude`: package `claude-code` from Omarchy's repo (updated by `omarchy update`), herdr hooks, `~/.claude/CLAUDE.md` → `~/.agents/AGENTS.md` link |
+| Claude settings, status line, output style | [`dot_claude/`](dot_claude/) | Same as macOS; `CLAUDE.md` is skipped (Omarchy owns the link) |
+| Global agent instructions | [`dot_config/agents/AGENTS.md`](dot_config/agents/AGENTS.md) | `~/.agents/AGENTS.md` (Omarchy's shared file) is a symlink to it ([`dot_agents/symlink_AGENTS.md.tmpl`](dot_agents/symlink_AGENTS.md.tmpl)) |
+| Agent skills | [`Skillfile`](Skillfile), [`dot_agents/skills/`](dot_agents/skills/) | Installed for Claude Code only, via `npx` (`npm` is added) |
+| JetBrains Toolbox, AWS VPN Client | same packages script | AUR (`jetbrains-toolbox`, `awsvpnclient`); enables `awsvpnclient.service` |
+| Keyboard + scrolling | [`dot_config/hypr/input.lua`](dot_config/hypr/input.lua) | Layouts `latam,us` (Left Alt + Right Alt switches), natural scroll off on mouse and touchpad |
+
+Not on Linux: AWS agent toolkit (skills + MCP server), Cursor/opencode skills, git/zsh/ssh configs, SSH key generation.
+
+Omarchy overrides follow the [Omarchy dotfiles manual](https://omarchy.org/manual/dotfiles/): personal files in `~/.config/hypr/*.lua` override Omarchy's defaults in `/usr/share/omarchy` (never edit those). If an Omarchy update resets `input.lua`, it keeps the old one as `.bak.<timestamp>`; run `chezmoi apply` again.
+
+Bootstrap (git is preinstalled; the script installs chezmoi with `omarchy-pkg-add`):
+
+```bash
+git clone https://github.com/llstarscreamll/dotfiles.git ~/.dotfiles && ~/.dotfiles/bootstrap.sh
+```
+
+It asks for sudo (packages, AUR builds, the VPN service) and for name/emails (unused on Linux). Then run `claude` to log in.
 
 ## Useful commands
 

@@ -5,3 +5,22 @@ bootstrap.sh
 .chezmoiignore
 Skillfile
 rectangle
+{{- if eq .chezmoi.os "darwin" }}
+# Omarchy-only files
+.agents/AGENTS.md
+.config/hypr
+{{- else }}
+# Omarchy (Linux): only the Claude Code setup and Omarchy overrides.
+# Omarchy already configures shell, terminal, editor, git and dev tools.
+Brewfile
+homebrew
+.zprofile
+.zshenv
+.zshrc
+.ssh
+# Omarchy links ~/.claude/CLAUDE.md to ~/.agents/AGENTS.md itself
+.claude/CLAUDE.md
+.config/*
+!.config/agents
+!.config/hypr
+{{- end }}

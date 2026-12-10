@@ -1,0 +1,22 @@
+{{- if eq .chezmoi.os "linux" -}}
+#!/bin/bash
+set -euo pipefail
+
+# Omarchy (Arch Linux). Re-runs when this list changes.
+if ! command -v omarchy-pkg-add >/dev/null 2>&1; then
+  echo "Omarchy not found: this setup only supports Omarchy on Linux." >&2
+  exit 1
+fi
+
+# Claude Code from Omarchy's repo (kept current by `omarchy update`). Also links
+# ~/.claude/CLAUDE.md to ~/.agents/AGENTS.md and installs herdr's Claude hooks.
+omarchy-install-ai-cli claude
+
+# npx for the agent skills (Omarchy ships nodejs without npm)
+omarchy-pkg-add npm
+
+# AUR apps
+omarchy-pkg-aur-add jetbrains-toolbox awsvpnclient
+# AWS VPN Client needs its service (and systemd-resolved, enabled by Omarchy)
+sudo systemctl enable --now awsvpnclient.service
+{{- end -}}

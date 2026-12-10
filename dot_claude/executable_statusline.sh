@@ -29,6 +29,11 @@ pct() {
   printf '%s%s%%%s' "$color" "$p" "$reset"
 }
 
+# Epoch → formatted time: BSD date (macOS) or GNU date (Linux)
+epoch() {
+  date -r "$1" "+$2" 2>/dev/null || date -d "@$1" "+$2"
+}
+
 # 1234 → 1.2k, 1234567 → 1.2M
 human() {
   awk -v n="$1" 'BEGIN {
@@ -57,11 +62,11 @@ fi
 
 if [[ -n "$h5" ]]; then
   out+="${sep}5h $(pct "$h5")"
-  [[ -n "$h5_reset" ]] && out+=" ${dim}↻ $(date -r "$h5_reset" '+%H:%M')${reset}"
+  [[ -n "$h5_reset" ]] && out+=" ${dim}↻ $(epoch "$h5_reset" '%H:%M')${reset}"
 fi
 if [[ -n "$d7" ]]; then
   out+="${sep}7d $(pct "$d7")"
-  [[ -n "$d7_reset" ]] && out+=" ${dim}↻ $(date -r "$d7_reset" '+%a %H:%M')${reset}"
+  [[ -n "$d7_reset" ]] && out+=" ${dim}↻ $(epoch "$d7_reset" '%a %H:%M')${reset}"
 fi
 
 printf '%b\n' "$out"
