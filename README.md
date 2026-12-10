@@ -21,7 +21,7 @@ Already cloned locally? `./bootstrap.sh` from the repo root works the same.
 | JetBrainsMono Nerd Font | brew cask |
 | tmux | brew |
 
-Ghostty uses **Catppuccin Mocha** (dark) / **Latte** (light) and follows the system appearance. tmux ([`dot_config/tmux/tmux.conf`](dot_config/tmux/tmux.conf)) uses only the terminal's ANSI colours, so it follows whatever theme Ghostty shows.
+Ghostty uses **Catppuccin Mocha** (dark) / **Latte** (light) and follows the system appearance. tmux ([`dot_config/tmux/tmux.conf`](dot_config/tmux/tmux.conf)) uses only the terminal's ANSI colours, so it follows whatever theme Ghostty shows. btop ([`dot_config/btop/btop.conf`](dot_config/btop/btop.conf)) does the same via its built-in `TTY` theme; `save_config_on_exit = false` stops btop from overwriting the chezmoi-managed file, so change settings there, not in btop's menu.
 
 Also applies: faster key repeat, disables Ctrl+Arrow Mission Control shortcuts, clears the Dock, Touch ID for `sudo` (`/etc/pam.d/sudo_local`, works inside tmux via `pam-reattach`).
 
