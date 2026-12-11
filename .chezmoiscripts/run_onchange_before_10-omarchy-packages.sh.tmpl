@@ -15,6 +15,10 @@ omarchy-install-ai-cli claude
 # npx for the agent skills (Omarchy ships nodejs without npm)
 omarchy-pkg-add npm
 
+# CLI tools via mise (Omarchy activates it), written to the unversioned
+# ~/.config/mise/config.toml so Omarchy's own mise tools stay untouched
+mise use -g hunk@latest
+
 # AUR apps
 omarchy-pkg-aur-add jetbrains-toolbox awsvpnclient
 # AWS VPN Client needs its service (and systemd-resolved, enabled by Omarchy)
