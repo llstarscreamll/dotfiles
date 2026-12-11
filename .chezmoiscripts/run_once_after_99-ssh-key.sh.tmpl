@@ -20,4 +20,30 @@ Then verify:
   ssh -T git@github.com
   ssh -T git@bitbucket.org
 MSG
+{{- else if eq .chezmoi.os "linux" -}}
+#!/bin/bash
+set -euo pipefail
+
+# SSH key for GitHub / Bitbucket on Omarchy. OpenSSH's user agent runs from a
+# systemd socket; ~/.config/uwsm/env.d/20-ssh-agent points SSH_AUTH_SOCK at it
+# from the next login, and ~/.ssh/config (tracked) adds the key on first use.
+systemctl --user enable --now ssh-agent.socket
+export SSH_AUTH_SOCK="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/ssh-agent.socket"
+
+key="$HOME/.ssh/id_ed25519"
+[ -f "$key" ] && exit 0
+
+echo "Generating SSH key (choose a passphrase; the agent keeps it until logout)..."
+ssh-keygen -t ed25519 -C "$(whoami)@$(uname -n)" -f "$key"
+ssh-add "$key"
+wl-copy < "$key.pub"
+
+cat <<'MSG'
+Public key copied to the clipboard. Paste it in:
+  https://github.com/settings/ssh/new
+  https://bitbucket.org/account/settings/ssh-keys/
+Then verify (log out and back in first so every app sees the agent):
+  ssh -T git@github.com
+  ssh -T git@bitbucket.org
+MSG
 {{- end -}}

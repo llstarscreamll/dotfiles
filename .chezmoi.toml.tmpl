@@ -1,6 +1,6 @@
 {{- $name := promptStringOnce . "name" "Full name (git)" -}}
 {{- $email := promptStringOnce . "email" "Personal email (git)" -}}
-{{- $workEmail := promptStringOnce . "workEmail" "Work email (git; used in ~/code/Ubits)" -}}
+{{- $workEmail := promptStringOnce . "workEmail" "Work email (git; used in ~/Code/Ubits)" -}}
 sourceDir = {{ .chezmoi.sourceDir | quote }}
 
 [data]

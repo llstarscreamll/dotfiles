@@ -1,0 +1,2 @@
+# OpenSSH's user agent (ssh-agent.socket, enabled by run_once_after_99-ssh-key.sh).
+export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"

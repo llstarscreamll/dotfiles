@@ -1,3 +1,10 @@
+{{- if eq .chezmoi.os "linux" -}}
+# Omarchy's git defaults (aliases, diff/branch/tag settings), kept current by
+# `omarchy update`. Included first so the settings below win on any overlap.
+[include]
+    path = /usr/share/omarchy/config/git/config
+
+{{ end -}}
 [user]
     name = {{ .name }}
     email = {{ .email }}
@@ -19,7 +26,7 @@
 [merge]
     conflictStyle = zdiff3
 
-[includeIf "gitdir/i:~/code/Ubits/"]
+[includeIf "gitdir/i:~/Code/Ubits/"]
     path = ~/.config/git/config-ubits
 [url "git@ssh.bitbucket.org:"]
 	insteadOf = git@bitbucket.org:

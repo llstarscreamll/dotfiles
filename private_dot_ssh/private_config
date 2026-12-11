@@ -1,4 +1,8 @@
+Host bitbucket.org
+  HostName ssh.bitbucket.org
+
 Host *
+  IgnoreUnknown UseKeychain
   AddKeysToAgent yes
   UseKeychain yes
   IdentityFile ~/.ssh/id_ed25519
