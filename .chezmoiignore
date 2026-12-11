@@ -11,6 +11,7 @@ rectangle
 .agents/AGENTS.md
 .config/hypr
 .config/uwsm
+.config/nvim/lua/plugins/extras.lua
 {{- else }}
 # Omarchy (Linux): only the Claude Code setup and Omarchy overrides.
 # Omarchy already configures shell, terminal, editor, git and dev tools.
@@ -26,4 +27,12 @@ homebrew
 !.config/git
 !.config/hypr
 !.config/uwsm
+# Only the LazyVim extras; the rest of nvim is Omarchy's
+!.config/nvim
+.config/nvim/*
+!.config/nvim/lua
+.config/nvim/lua/*
+!.config/nvim/lua/plugins
+.config/nvim/lua/plugins/*
+!.config/nvim/lua/plugins/extras.lua
 {{- end }}
