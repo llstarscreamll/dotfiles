@@ -21,3 +21,6 @@ if command -v eza &>/dev/null; then
   alias l='eza -lh --group-directories-first --icons=auto --git'
   alias ll='eza -lha --group-directories-first --icons=auto --git'
 fi
+
+# Machine-specific config, not versioned (e.g. written by staff-harness)
+[[ -r ~/.bashrc.local ]] && source ~/.bashrc.local
