@@ -20,6 +20,8 @@ Already cloned locally? `./bootstrap.sh` from the repo root works the same.
 | Ghostty | brew cask |
 | JetBrainsMono Nerd Font | brew cask |
 | tmux | brew |
+| Rex (terminal multiplexer, persistent sessions) | brew cask (`rex-app`, macOS 15+) |
+| Tailscale | brew cask (`tailscale-app`); log in from the menu bar app |
 
 Ghostty uses **Catppuccin Mocha** (dark) / **Latte** (light) and follows the system appearance. tmux ([`dot_config/tmux/tmux.conf`](dot_config/tmux/tmux.conf)) uses only the terminal's ANSI colours, so it follows whatever theme Ghostty shows. btop ([`dot_config/btop/btop.conf`](dot_config/btop/btop.conf)) does the same via its built-in `TTY` theme; `save_config_on_exit = false` stops btop from overwriting the chezmoi-managed file, so change settings there, not in btop's menu.
 
@@ -63,6 +65,7 @@ Omarchy already configures shell, terminal, editor, git and dev tools, so on Lin
 | Global agent instructions | [`dot_config/agents/AGENTS.md`](dot_config/agents/AGENTS.md) | `~/.agents/AGENTS.md` (Omarchy's shared file) is a symlink to it ([`dot_agents/symlink_AGENTS.md.tmpl`](dot_agents/symlink_AGENTS.md.tmpl)) |
 | Agent skills | [`Skillfile`](Skillfile), [`dot_agents/skills/`](dot_agents/skills/) | Installed for Claude Code only, via `npx` (`npm` is added) |
 | JetBrains Toolbox, AWS VPN Client | same packages script | AUR (`jetbrains-toolbox`, `awsvpnclient`); enables `awsvpnclient.service` |
+| Rex server (no app on Linux) | same packages script | Official `install.sh` adds the Rex pacman repo (`/etc/pacman.d/rex.conf`) and installs `rex` without `-Syu` on Omarchy; `omarchy update` keeps it current. `rex server install` runs a personal server (user unit, runs while logged out). Connect from Rex for Mac with **Add Remote Host…** → `ssh://<user>@<host>`. `omarchy refresh pacman` / `omarchy channel set` drop the repo: run `curl -fsSL https://pkgs.superlogical.com/rex/install.sh \| sh` again (`chezmoi apply` only re-runs the script when it changes) |
 | hunk | same packages script | `mise use -g hunk@latest` (adds it to the unversioned `~/.config/mise/config.toml`); no theme config on Linux |
 | Neovim (LazyVim) extras | [`dot_config/nvim/lua/plugins/extras.lua`](dot_config/nvim/lua/plugins/extras.lua) | Only this file; the rest of `~/.config/nvim` is Omarchy's (theme, hot reload, `autoformat = false` kept). Adds extras `lang.markdown` (render-markdown, markdown-preview, marksman, markdownlint-cli2), `lang.json`, `formatting.prettier` and `spelllang = en,es`; disables LazyVim's import-order check (extras load after `plugins`). Skipped on macOS, where `lazy.lua` imports them |
 | Keybindings | [`dot_config/hypr/bindings.lua`](dot_config/hypr/bindings.lua) | Copilot key toggles dictation; Omarchy's push-to-talk on Right Alt/AltGr (`ALT + Alt_R`, `ISO_Level3_Shift`) is unbound so AltGr types backticks. Alt+Space still toggles dictation |

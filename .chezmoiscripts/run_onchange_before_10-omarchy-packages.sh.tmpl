@@ -23,4 +23,12 @@ mise use -g hunk@latest
 omarchy-pkg-aur-add jetbrains-toolbox awsvpnclient
 # AWS VPN Client needs its service (and systemd-resolved, enabled by Omarchy)
 sudo systemctl enable --now awsvpnclient.service
+
+# Rex server only (Linux has no Rex app): the official script adds the Rex pacman
+# repo and installs `rex` without a full -Syu on Omarchy; `omarchy update` keeps
+# it current. Re-run after `omarchy refresh pacman`/`channel set` (they drop the repo).
+curl -fsSL https://pkgs.superlogical.com/rex/install.sh | sh
+# Personal server for this user (systemd user unit, lingers while logged out);
+# clients connect over SSH: ssh://<user>@<host>
+rex server install
 {{- end -}}
