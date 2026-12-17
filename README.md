@@ -23,6 +23,7 @@ Already cloned locally? `./bootstrap.sh` from the repo root works the same.
 | Rex (terminal multiplexer, persistent sessions) | brew cask (`rex-app`, macOS 15+) |
 | Tailscale | brew cask (`tailscale-app`); log in from the menu bar app |
 | Grok Build desktop (Cursor) | brew cask (`grok-build-app`); installs `Grok Build.app` and the `cursor` command |
+| Grok Build CLI | brew cask (`grok-build`); installs `grok` and `agent` |
 
 Ghostty uses **Catppuccin Mocha** (dark) / **Latte** (light) and follows the system appearance. tmux ([`dot_config/tmux/tmux.conf`](dot_config/tmux/tmux.conf)) uses only the terminal's ANSI colours, so it follows whatever theme Ghostty shows. btop ([`dot_config/btop/btop.conf`](dot_config/btop/btop.conf)) does the same via its built-in `TTY` theme; `save_config_on_exit = false` stops btop from overwriting the chezmoi-managed file, so change settings there, not in btop's menu.
 
@@ -43,7 +44,7 @@ AWS skills and the AWS MCP server come from `aws configure agent-toolkit --yes` 
 
 Own skills live in [`dot_agents/skills/`](dot_agents/skills/) (`~/.agents/skills/`, read by Cursor and opencode). Claude Code needs a matching symlink in [`dot_claude/skills/`](dot_claude/skills/): a `symlink_<skill>` file containing `../../.agents/skills/<skill>`.
 
-Global agent instructions live in [`dot_config/agents/AGENTS.md`](dot_config/agents/AGENTS.md) (`~/.config/agents/AGENTS.md`), shared by Claude Code (imported from `dot_claude/CLAUDE.md`), opencode (symlinked from `dot_config/opencode/`) and cursor-agent.
+Global agent instructions live in [`dot_config/agents/AGENTS.md`](dot_config/agents/AGENTS.md) (`~/.config/agents/AGENTS.md`), shared by Claude Code (imported from `dot_claude/CLAUDE.md`), opencode (symlinked from `dot_config/opencode/`) and Grok Build (`grok` / `agent`).
 
 herdr integrations (Claude Code, opencode) are installed by `herdr integration install`, not tracked: herdr rewrites its hook files on update. The hook entry in [`dot_claude/settings.json.tmpl`](dot_claude/settings.json.tmpl) uses the exact command herdr writes, so reinstalling doesn't duplicate it.
 
