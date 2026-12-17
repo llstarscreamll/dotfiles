@@ -15,14 +15,20 @@ omarchy-install-ai-cli claude
 # npx for the agent skills (Omarchy ships nodejs without npm)
 omarchy-pkg-add npm
 
+# Slack Desktop from Omarchy's repo (kept current by `omarchy update`)
+omarchy-pkg-add slack-desktop
+
 # CLI tools via mise (Omarchy activates it), written to the unversioned
 # ~/.config/mise/config.toml so Omarchy's own mise tools stay untouched
-mise use -g hunk@latest
+mise use -g hunk@latest github:gittower/git-flow-next@latest
 
 # AUR apps
 omarchy-pkg-aur-add jetbrains-toolbox awsvpnclient
 # AWS VPN Client needs its service (and systemd-resolved, enabled by Omarchy)
 sudo systemctl enable --now awsvpnclient.service
+
+# OpenSSH server: Rex clients connect to this machine over SSH
+sudo systemctl enable --now sshd.service
 
 # Rex server only (Linux has no Rex app): the official script adds the Rex pacman
 # repo and installs `rex` without a full -Syu on Omarchy; `omarchy update` keeps
