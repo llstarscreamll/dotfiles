@@ -22,6 +22,7 @@ Already cloned locally? `./bootstrap.sh` from the repo root works the same.
 | tmux | brew |
 | Rex (terminal multiplexer, persistent sessions) | brew cask (`rex-app`, macOS 15+) |
 | Tailscale | brew cask (`tailscale-app`); log in from the menu bar app |
+| Grok Build desktop (Cursor) | brew cask (`grok-build-app`); installs `Grok Build.app` and the `cursor` command |
 
 Ghostty uses **Catppuccin Mocha** (dark) / **Latte** (light) and follows the system appearance. tmux ([`dot_config/tmux/tmux.conf`](dot_config/tmux/tmux.conf)) uses only the terminal's ANSI colours, so it follows whatever theme Ghostty shows. btop ([`dot_config/btop/btop.conf`](dot_config/btop/btop.conf)) does the same via its built-in `TTY` theme; `save_config_on_exit = false` stops btop from overwriting the chezmoi-managed file, so change settings there, not in btop's menu.
 
@@ -31,7 +32,7 @@ Scrolling: natural on the trackpad, classic on mice. macOS has one switch for bo
 
 ## Add more tools later
 
-1. Edit [`Brewfile`](Brewfile) (e.g. `cask "cursor"`, `brew "neovim"`).
+1. Edit [`Brewfile`](Brewfile) (e.g. `cask "figma"`, `brew "neovim"`).
 2. Run `chezmoi apply` (re-runs brew bundle; also updates `~/Brewfile`).
 
 Apps not on homebrew-cask live under [`homebrew/Casks/`](homebrew/Casks/) (e.g. [AgentBar](https://agentbar.greatpixels.com/)) and install on the same `chezmoi apply`.
